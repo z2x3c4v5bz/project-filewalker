@@ -238,3 +238,6 @@ desktop.ini
 .vscode/
 .idea/
 dev_log/
+
+# Reports of the Windows verification kit (private)
+/dev-ref/verification/probe-output/

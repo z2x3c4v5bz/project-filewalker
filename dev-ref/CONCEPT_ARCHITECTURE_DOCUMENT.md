@@ -12,7 +12,7 @@
 | V00 | Prototype record. Documents the deployment-risk prototypes that came before this specification and the conclusions drawn from them (§6.3). **C# + WPF:** `dotnet build` succeeded on Windows 11 ARM64, but running the locally built, unsigned exe was refused with "An Application Control policy has blocked this file." The policy type (Smart App Control, WDAC or AppLocker) was not identified, and it is not known whether that machine was a company PC. Conclusion: FileWalker ships **no executable of its own**. **Python + Tkinter:** a single stdlib-only script (`filewalker.py`) run by an installed `python.exe` opened a real Tk window on a Windows 11 ARM64 test PC (Python 3.14.7, Tk 9.0), walked 142,038 files with progress and working Cancel, created no `__pycache__`, skipped 19 legacy junctions, logged 4 `PermissionError` folders and continued, listed paths up to 281 characters, and walked the OneDrive folder after the directory-link check was changed from the generic ReparsePoint attribute to `is_symlink()` / `is_junction()`. Conclusion: Python + Tkinter is the platform. Not verified: anything on a company PC (Python 3.13.14, standard user), the Elevated column, the non-writable-folder path, the three acquisition methods, and OneDrive download behavior. | Zachary Lin | 2026-11-20 |
 | V01 | First concept specification of the product. Defines the startup sequence and exit codes (FR-01, Appendix E); the application root with `config/`, `output/`, `logs/` and `cache/` (FR-02), replacing the prototype's flat single-folder layout; multi-root scan sources (FR-03); the traversal engine with cloud-only detection (FR-04); SHA-256 hashing of every file with a persistent hash cache (FR-05); the two-phase scan session (FR-06); duplicate detection and review after the scan (FR-07); file operations with preview, two-step confirmation, revalidation and a journal (FR-08); the folder check view (FR-09); on-demand CSV export (FR-10); English / Traditional Chinese UI following the system language (FR-11); light / dark theme following the system theme (FR-12); settings (FR-13); logging (FR-14); the About page with version and changelog (FR-15); and a reserved, deferred update checker (FR-16). The UI screen catalogue and navigation logic are in Appendix D. Baseline UI toolkit: standard `tkinter` / `tkinter.ttk`. | Zachary Lin | 2026-11-23 |
 | V02 | **Change control.** Introduces the Plan of Record (POR) and Change Request (CR) concepts; V03 corrects this row: the baseline is not set by this version (J.2). Adds Appendix J.2–J.8: the POR definition, four change classes (Editorial, Defect, Finding, Change) and which of them need a Change Request (CR), the CR lifecycle and states, CR files, numbering and the CR index under `dev-ref/cr/`, traceability from CRs to commits, `CHANGELOG.md`, CAD rows and tests, extra rules for safety-relevant CRs, the CR template, and a worked example. Related updates: POR and CR terms in §1.3, CR files in §2.5 and §5.4, CR numbers in `CHANGELOG.md` entries (FR-15.4), and §6.6. No functional requirement changed. | Zachary Lin | 2026-11-24 |
-| V03 | **Release and versioning.** Adds Appendix L: the version number format with no pre-release or build suffixes and `filewalker/__init__.py` as the only source of the version (L.1); bump rules for the 0.x phase and after 1.0.0, and the conditions for declaring 1.0.0 (L.2); `schema_version` rules for every persisted format, including migration of older files and handling of newer ones (L.3); the release procedure with who does each step, where Git and GitHub operations are performed by the product owner and not by AI assistants (L.4); the hotfix path (L.5); the release verification record (L.6); and the `.gitignore` rules (L.7). Related updates: release terms in §1.3; `dev-ref/releases/` in §2.5 and §5.4; version and changelog rules in FR-15.1 and FR-15.4; a `schema_version` field on the journal's `plan_started` record (FR-08.8, A.3); TC-15-02 to TC-15-04; §6.5; a "Released in" field for CRs (J.4, J.5, J.7); OI-14 (the 1.0.0 conditions, resolved in this revision). After the baseline, changes to the change-control or release process are class F (J.3) and need no CR. No functional requirement other than the FR-08.8 and FR-15 details above changed. Merged into V03 before review, after the repository was inspected: GitHub releases attach a zip (L.4.1, TC-15-05); the existing `LICENSE` is MIT, which closes OI-11 (Appendix K, S5, L.2); the existing `.gitignore` and the `dev_log/` folder are recorded in L.7 (TC-15-06); the `README.md` placeholder is noted in §2.5. Also in V03, and correcting V02: the POR baseline is not declared yet. The CAD is a working draft, edited directly with a §0 row per revision and no CR; the product owner declares the baseline when development with an AI tool starts, and only then do the change classes and CRs of J.3–J.7 apply (J.2, §1.3). Added to the draft: §2.7, the specification an AI tool follows when it creates `CLAUDE.md` from this CAD, and TC-15-07; §2.4 constraint 1 now separates the product from outside development tools such as graphify, with the register F.2, `graphify-out/` in L.7 and TC-15-06, and the 1.0.0 conditions of L.2, which the owner decided; OI-14 to OI-16 are resolved. | Zachary Lin | 2026-11-24 |
+| V03 | **Release and versioning.** Adds Appendix L: the version number format with no pre-release or build suffixes and `filewalker/__init__.py` as the only source of the version (L.1); bump rules for the 0.x phase and after 1.0.0, and the conditions for declaring 1.0.0 (L.2); `schema_version` rules for every persisted format, including migration of older files and handling of newer ones (L.3); the release procedure with who does each step, where Git and GitHub operations are performed by the product owner and not by AI assistants (L.4); the hotfix path (L.5); the release verification record (L.6); and the `.gitignore` rules (L.7). Related updates: release terms in §1.3; `dev-ref/releases/` in §2.5 and §5.4; version and changelog rules in FR-15.1 and FR-15.4; a `schema_version` field on the journal's `plan_started` record (FR-08.8, A.3); TC-15-02 to TC-15-04; §6.5; a "Released in" field for CRs (J.4, J.5, J.7); OI-14 (the 1.0.0 conditions, resolved in this revision). Also in V03: the Tree, Matrix and Summary views of the folder check (FR-09.4, FR-09.8 to FR-09.10, S3, `folders.view`, `folders.matrix_row_depth`, TC-09-04 to TC-09-10, OI-12 resolved, OI-17, FW-06); the update checker stays deferred (OI-10). Also in V03: the Windows verification kit under `dev-ref/verification/` (§2.5, §5.4, L.7), written to answer the Windows-only items of Appendix I; it has not been run on Windows. After the baseline, changes to the change-control or release process are class F (J.3) and need no CR. No functional requirement other than the FR-08.8 and FR-15 details above changed. Merged into V03 before review, after the repository was inspected: GitHub releases attach a zip (L.4.1, TC-15-05); the existing `LICENSE` is MIT, which closes OI-11 (Appendix K, S5, L.2); the existing `.gitignore` and the `dev_log/` folder are recorded in L.7 (TC-15-06); the `README.md` placeholder is noted in §2.5. Also in V03, and correcting V02: the POR baseline is not declared yet. The CAD is a working draft, edited directly with a §0 row per revision and no CR; the product owner declares the baseline when development with an AI tool starts, and only then do the change classes and CRs of J.3–J.7 apply (J.2, §1.3). Added to the draft: §2.7, the specification an AI tool follows when it creates `CLAUDE.md` from this CAD, and TC-15-07; §2.4 constraint 1 now separates the product from outside development tools such as graphify, with the register F.2, `graphify-out/` in L.7 and TC-15-06, and the 1.0.0 conditions of L.2, which the owner decided; OI-14 to OI-16 are resolved. | Zachary Lin | 2026-11-24 |
 
 **Document status:** Concept / Draft for implementation.
 **Normative language:** **MUST** / **MUST NOT** mean mandatory requirements, **SHOULD** means recommended, and **MAY** means optional. Items marked **[ASSUMPTION]** have to be checked on a real Windows machine before implementation is final (see Appendix I). Items marked **(hard)** are constraints that no feature may break.
@@ -195,6 +195,7 @@ flowchart LR
 | `CHANGELOG.md` | `./CHANGELOG.md` | All users. Shown on the About page (FR-15). |
 | This CAD | `./dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md` | Maintainers and AI assistants. |
 | Change Requests | `./dev-ref/cr/CR-INDEX.md`, `CR-TEMPLATE.md`, `CR-<nnnn>-<slug>.md` | Product owner and maintainers (Appendix J). |
+| Windows verification kit | `./dev-ref/verification/WINDOWS-VERIFICATION.md`, `windows_probe.py` | Maintainer and product owner: the steps and the probe script that answer the assumptions and open issues of Appendix I on real Windows PCs. The script is stand-alone, standard library only, offline, and not part of the product or a release. Its reports go to `probe-output/`, which Git ignores. |
 | Release records | `./dev-ref/releases/<x.y.z>.md` | Product owner and maintainers: what was verified, where, and the known issues of each release (Appendix L.6). |
 | `CLAUDE.md` | `./CLAUDE.md` | AI coding assistants. Points to this CAD, repeats the hard constraints of §2.4, and states that assistants may draft CRs but never approve or implement an unapproved one (J.2). Its required contents are specified in §2.7. |
 | In-app text | Labels, tooltips and dialog messages from the language packs | All users. Destructive dialogs explain what will happen in plain words (FR-08.3). |
@@ -261,7 +262,7 @@ When the product owner declares the baseline (J.2) and starts development with a
 | 9 | **Change control.** From the baseline declaration on: implement only the POR plus Approved CRs; classify every change E, D, F or C; draft CRs but never approve one or implement an unapproved one; extra care and the J.6 rules for safety-relevant changes; identifiers are never reused. | J.2, J.3, J.6, J.1 |
 | 10 | **Git and release.** Assistants never run `git commit`, `tag`, `push` or create a release, and do not change `__version__` outside release preparation (L.4 step 3). They prepare files, commit text (J.5 prefixes) and `.gitignore` edits. No "Unreleased" changelog section. | L.4, L.1, J.5 |
 | 11 | **Honesty about verification.** Do not state that something works, builds or is verified unless it was run. Mark guesses as guesses. Assumptions A-xx and open issues OI-xx are not facts. | §6, Appendix I, PV table |
-| 12 | **Run-time data is private.** `config/`, `output/`, `logs/`, `cache/` and `dev_log/` in a checkout may hold real file paths from company storage. Do not read them, quote them in code, tests, commits or issues, or pass them to any tool. Test fixtures are synthetic and live under `./cache/tmp/tests/`. | NFR-08, §6.1 |
+| 12 | **Run-time data is private.** `config/`, `output/`, `logs/`, `cache/`, `dev_log/` and `dev-ref/verification/probe-output/` in a checkout may hold real file paths from company storage. Do not read them, quote them in code, tests, commits or issues, or pass them to any tool. Test fixtures are synthetic and live under `./cache/tmp/tests/`. | NFR-08, §6.1 |
 | 13 | **Development tools.** Third-party packages are not installed for the product or its tests. Tools outside the product, such as graphify, may be used only under the conditions of §2.4 item 1 and when listed in Appendix F.2. A generated graph or summary is never a source of requirements; the CAD is. | §2.4 item 1, Appendix F.2 |
 | 14 | **Owner's conversation language.** The owner writes Traditional Chinese (Taiwan wording); assistants answer in it. When pointing to Windows settings or menus, give the English names, because the owner's Windows UI is English. | Owner preference |
 
@@ -592,10 +593,20 @@ stateDiagram-v2
 | **Incomplete** | Total files = 0 and some subfolder could not be read, so emptiness is not certain. |
 | **Error** | The folder itself could not be read. |
 
-- **FR-09.4 Default view.** The list view is the default and only view in V01. Alternative views are FW and will be specified later (OI-12).
+- **FR-09.4 Views.** S3 offers four views of the same data: **List** (the default), **Tree** (FR-09.8), **Matrix** (FR-09.9) and **Summary** (FR-09.10). A selector at the top of S3 switches between them. All views are built from the folder records of the current session (FR-09.1); switching a view never rescans and never touches the file system. The selected view is saved in `folders.view`; an unknown saved value falls back to List. Filters and sorting (FR-09.5) apply as each view says below.
 - **FR-09.5 Filtering and sorting.** A text filter on the path, a status filter (All / Has files / Empty / Incomplete / Error), and a maximum depth (blank = all levels) so the user can show, for example, only the supplier folders one level below a root. Every column is sortable.
 - **FR-09.6 Refresh.** **Rescan** on S3 runs FR-06.5. The folder list refreshes when the new session's enumeration phase ends.
 - **FR-09.7 Opening.** Double-clicking a row opens the folder in Windows Explorer (`os.startfile`).
+- **FR-09.8 Tree view.** A `ttk.Treeview` in tree mode. One node per folder; the children of a node are its subfolders; the top nodes are the scan roots, expanded to depth 1 when the view opens, and children are inserted when a node is first expanded so that a large tree stays responsive (A-09). Columns after the folder name: direct files, total files, not downloaded, status (FR-09.2, FR-09.3). Filters: a node is shown if it matches the path filter and the status filter or if one of its descendants does, so that a match always appears under its parents; the maximum depth hides deeper nodes. Clicking a heading sorts the siblings of every node. "Expand all" and "Collapse all" buttons apply to the shown nodes. Double-click or Enter opens the folder (FR-09.7); Left and Right collapse and expand.
+- **FR-09.9 Matrix view.** Built for "model folder, supplier folder, specification file" layouts. The user picks one scan root and a **row depth** N (a number, at least 0, default 1, saved in `folders.matrix_row_depth`).
+  - **Rows:** every folder at depth N under the chosen root, sorted by name.
+  - **Columns:** the distinct names of the immediate subfolders of those row folders, sorted by name; names are compared with `os.path.normcase` (§2.4 item 12) and shown as the first spelling found. A first fixed column shows the row folder's direct files.
+  - **Cell:** the status (FR-09.3) of the subfolder with that name, written as a symbol plus text and never by color alone (FR-12.6), followed by its total files, for example `✔ Has files (3)`, `○ Empty`, `⚠ Incomplete`, `✖ Error`. A cell is `—` when that row has no subfolder of that name.
+  - **Gaps:** the toggle "Only rows with a gap" shows the rows that have at least one cell with status Empty, Incomplete or Error. A `—` cell is not a gap.
+  - **Filters:** the path filter applies to the row folder path; the status filter and the maximum depth of FR-09.5 do not apply to this view.
+  - **Limits:** at most 200 columns. With more, the view shows a message and the number of columns instead of a grid, and the user raises the row depth or narrows the path filter.
+  - **Opening:** double-clicking a cell opens that subfolder, double-clicking the first column opens the row folder (FR-09.7). The grid is a `ttk.Treeview`; keyboard access to a single cell is open (OI-17).
+- **FR-09.10 Summary view.** Two read-only tables. The first has one row per scan root and a total row: folders, Has files, Empty, Incomplete, Error, total files, not downloaded. The second, for the root selected in a combo box, has one row per depth: depth, folders, Has files, Empty, Incomplete, Error. The filters of FR-09.5 do not apply. The numbers come from the same records as the List view, so they always agree with it (TC-09-09).
 
 **Error handling**
 
@@ -604,6 +615,7 @@ stateDiagram-v2
 **Acceptance**
 
 - A fixture with empty, non-empty, nested and unreadable folders produces the expected statuses and counts (TC-09-01).
+- The Tree, Matrix and Summary views show the fixture's folders, cells and counts as specified, and switching views touches no file (TC-09-04 to TC-09-10).
 - Folders with only cloud-only files show Has files and a matching Not downloaded count (TC-09-02, HIL).
 
 ---
@@ -620,7 +632,7 @@ stateDiagram-v2
 | :--- | :--- | :--- |
 | Inventory | S1 after a Complete or Partial session | `inventory_<yyyyMMdd-HHmmss>.csv` |
 | Duplicate groups (with current marks) | S2 | `duplicates_<yyyyMMdd-HHmmss>.csv` |
-| Folder check (current filter applied) | S3 | `folders_<yyyyMMdd-HHmmss>.csv` |
+| Folder check (List rows, current filter applied, from any view) | S3 | `folders_<yyyyMMdd-HHmmss>.csv` |
 
   Columns are defined in Appendix A.4.
 - **FR-10.2 Format.** `csv` module with default quoting, UTF-8 with BOM (`utf-8-sig`) so Excel opens CJK paths correctly, `\r\n` line endings, a header row, timestamps in ISO 8601 UTC, sizes in bytes.
@@ -906,8 +918,12 @@ FileWalker/                     <- application root (repository root)
 │  │  ├─ CR-INDEX.md                     <- register of every CR (J.5)
 │  │  ├─ CR-TEMPLATE.md                  <- template (J.7)
 │  │  └─ CR-0001-<slug>.md ...
-│  └─ releases/
-│     └─ 0.1.0.md ...                    <- release verification records (Appendix L.6)
+│  ├─ releases/
+│  │  └─ 0.1.0.md ...                    <- release verification records (Appendix L.6)
+│  └─ verification/
+│     ├─ WINDOWS-VERIFICATION.md         <- steps that answer Appendix I on real Windows PCs
+│     ├─ windows_probe.py                <- stand-alone probe script, not part of the product
+│     └─ probe-output/                   <- its reports; ignored by Git (L.7)
 ├─ filewalker/
 │  ├─ __init__.py               <- __version__
 │  ├─ app/
@@ -1009,6 +1025,13 @@ Test fixtures are created under `./cache/tmp/tests/`, never in `%TEMP%`, so the 
 | TC-09-01 | FR-09.2–.3 | Fixture with empty, non-empty, nested and denied folders. | Counts and statuses as specified, including Incomplete. |
 | TC-09-02 | FR-09.3 | HIL: folder with only cloud-only files. | Status Has files; Not downloaded = total. |
 | TC-09-03 | FR-09.5 | Depth filter 1 on a three-level fixture. | Only depth 0 and 1 rows shown. |
+| TC-09-04 | FR-09.8 | Tree view on a three-level fixture. | Parent and child nodes match the folders; children appear on first expand; Expand all and Collapse all work. |
+| TC-09-05 | FR-09.8 | Tree view with status filter Empty on a fixture where only a depth-2 folder is empty. | The empty folder is shown under its parents; unrelated branches are hidden. |
+| TC-09-06 | FR-09.9 | Matrix on a fixture of 3 model folders and suppliers A, B, C: one supplier folder missing in one model, one empty, one with files in the model folder itself. | Columns A, B, C in name order; the missing cell is `—`; the empty cell is `○ Empty`; direct files shown in the first column. |
+| TC-09-07 | FR-09.9 | "Only rows with a gap" on the same fixture. | Only the rows with an Empty, Incomplete or Error cell remain; the row with only a missing cell is hidden. |
+| TC-09-08 | FR-09.9 | Matrix on a fixture whose rows hold 201 distinct subfolder names. | The grid is not drawn; the message names the column count. |
+| TC-09-09 | FR-09.10 | Summary on the TC-09-01 fixture. | Every count equals the count of the List view; the total row equals the sum of the roots. |
+| TC-09-10 | FR-09.4 | Switch through all four views after a scan, with a hook counting file system calls. | No file system call is made during the switches; `folders.view` holds the last view. |
 | TC-10-01 | FR-10.2 | Export an inventory with commas, quotes, newlines and CJK in paths. | Round trip through `csv.reader` gives the same values; file starts with a BOM. |
 | TC-10-02 | FR-10.4 | Session without exports. | `./output/` unchanged. |
 | TC-11-01 | FR-11.1, NFR-09 | Compare `en.json` and `zh-TW.json`. | Same keys; same placeholders per key. |
@@ -1025,7 +1048,7 @@ Test fixtures are created under `./cache/tmp/tests/`, never in `%TEMP%`, so the 
 | TC-15-03 | FR-15.4, L.4 | Parse `CHANGELOG.md`. | Every heading is `## x.y.z — yyyy-MM-dd`; versions strictly descend with no duplicates; the first line under each heading is `Spec: CAD V<nn>`; the top section equals `__version__`. |
 | TC-15-04 | L.3 | For each persisted format, load a fixture of every older `schema_version` and one newer than supported. | Older fixtures load or migrate as specified in L.3; newer ones follow FR-13.5, FR-05.7 and FR-11.2 (vacuous until a second version exists). |
 | TC-15-05 | L.4.1 | Release check: list the zip, unzip it into a new empty folder, start FileWalker from there. | The listing matches L.4.1 items 2 to 4; FileWalker starts; S5 version equals the zip name. Recorded in the release record. |
-| TC-15-06 | L.7 | Release check by the owner: run `git check-ignore -v` on `config/x`, `output/x`, `logs/x`, `cache/x`, `graphify-out/x`, then on `dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md`, `dev-ref/cr/CR-INDEX.md`, `CHANGELOG.md`, `README.md`, `CLAUDE.md`, `LICENSE`, `main.py`, `filewalker/__init__.py`, `tests/test_x.py`. | The first five are ignored; none of the others is ignored. |
+| TC-15-06 | L.7 | Release check by the owner: run `git check-ignore -v` on `config/x`, `output/x`, `logs/x`, `cache/x`, `graphify-out/x`, `dev-ref/verification/probe-output/x`, then on `dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md`, `dev-ref/cr/CR-INDEX.md`, `CHANGELOG.md`, `README.md`, `CLAUDE.md`, `LICENSE`, `main.py`, `filewalker/__init__.py`, `tests/test_x.py`. | The first six are ignored; none of the others is ignored. |
 | TC-15-07 | §2.7 | Automated: parse `CLAUDE.md` and the CAD. | The `Derived from CAD V<nn>` number equals the latest §0 row; every (hard) item title of §2.4 appears in `CLAUDE.md`; skipped with a message while `CLAUDE.md` is absent. |
 | TC-NFR01-01 | NFR-01 | Static import scan of `filewalker/`. | No forbidden module. |
 | TC-NFR01-02 | NFR-01 | Scan and export under `sys.addaudithook`. | No `socket.*` audit events. |
@@ -1140,7 +1163,9 @@ A release also requires: all automated tests passing, the HIL checklist complete
     "include_empty_files": false
   },
   "folders": {
-    "max_depth": null
+    "max_depth": null,
+    "view": "list",
+    "matrix_row_depth": 1
   }
 }
 ```
@@ -1248,7 +1273,9 @@ Key naming: `<screen or area>.<element>[.<detail>]`, lowercase, dots as separato
 | `scan.roots` | array of strings | `[]` | Absolute folder paths | S1 (saved immediately) |
 | `scan.hash_workers` | integer | 2 | 1–8 | S4 |
 | `duplicates.include_empty_files` | boolean | false | true / false | S4 |
-| `folders.max_depth` | integer or null | null | null (all) or ≥ 0 | S3 (saved immediately) |
+| `folders.max_depth` | integer or null | null | null (all) or ≥ 0 | S3 (saved immediately); List and Tree views only |
+| `folders.view` | string | `list` | `list`, `tree`, `matrix`, `summary` | S3 (saved immediately) |
+| `folders.matrix_row_depth` | integer | 1 | ≥ 0 | S3 Matrix view (saved immediately) |
 
 No setting stores a move destination; the user chooses it for every execution (FR-08.2).
 
@@ -1368,6 +1395,7 @@ Min size [ 1 MB ▾]  Path contains [__________]  [ ] Only groups with marks
 **S3 — Folders** (enabled once enumeration has finished)
 
 ```text
+View (•) List  ( ) Tree  ( ) Matrix  ( ) Summary
 Path contains [__________]  Status [All ▾]  Max depth [ 1 ]        [Rescan]  [Export CSV…]
 
 ┌───────────────────────────────────────────┬───────┬────────┬───────┬───────────┬────────────┐
@@ -1384,10 +1412,38 @@ Showing 4 of 8,412 folders
 | Component | Behavior |
 | :--- | :--- |
 | Filters | FR-09.5; `folders.max_depth` is saved immediately. |
+| View selector | FR-09.4; `folders.view` is saved immediately. The filter bar below changes with the view: the Matrix view shows Root, Row depth and "Only rows with a gap"; the Summary view shows only Rescan and the root combo box. |
 | Folder list | Sortable `ttk.Treeview` (click a heading); double-click opens Explorer (FR-09.7). |
+| Tree view | FR-09.8; same filter bar as the List view, plus Expand all and Collapse all. |
+| Matrix view | FR-09.9. |
+| Summary view | FR-09.10. |
 | Rescan | FR-09.6. |
-| Export CSV… | FR-10; exports the filtered rows. |
+| Export CSV… | FR-10; exports the filtered List rows, whichever view is shown. The Matrix and Summary views have no export of their own in V01 (FW-06). |
 | Footer | Shown and total row counts. |
+
+Tree, Matrix and Summary views (illustrative):
+
+```text
+Tree                                                   Direct  Total  Not downl.  Status
+▼ D:\Shared\Suppliers                                      0  1,204      12      Has files
+  ▼ VendorA                                                3    340       0      Has files
+      ▶ Specs                                              3    340       0      Has files
+  ▶ VendorB                                                0      0       0      Empty
+
+Matrix   Root [D:\Shared\Suppliers ▾]  Row depth [ 1 ]  [ ] Only rows with a gap
+┌──────────────┬────────┬────────────────┬──────────┬───────────────┐
+│ Folder       │ Direct │ Supplier A     │ Supp. B  │ Supplier C    │
+├──────────────┼────────┼────────────────┼──────────┼───────────────┤
+│ Model-100    │   0    │ ✔ Has files (3)│ ○ Empty  │ —             │
+│ Model-200    │   1    │ ✔ Has files (2)│ ✔ Has f… │ ⚠ Incomplete  │
+└──────────────┴────────┴────────────────┴──────────┴───────────────┘
+
+Summary
+Root                   Folders  Has files  Empty  Incomplete  Error  Total files  Not downl.
+D:\Shared\Suppliers       412        380     29           2      1        9,120          12
+Total                       412        380     29           2      1        9,120          12
+By depth for [D:\Shared\Suppliers ▾]:  depth 0 · 1 · 2 · ...
+```
 
 **S4 — Settings**
 
@@ -1600,18 +1656,20 @@ Not allowed: registry writes, any API that changes system settings (including th
 | OI-07 | Default `scan.hash_workers` and throughput baseline. | Maintainer | Measure 1, 2, 4 workers on SSD and HDD; record in §6.4. |
 | OI-08 | List widget capacity. | Maintainer | A-09. If `ttk.Treeview` is too slow, use paging or virtual rows within the standard library. |
 | OI-09 | Tk legibility at 125–200% display scaling. | Maintainer | HIL; decide whether FileWalker sets DPI awareness and how. |
-| OI-10 | Update checker: whether to have one and how (FR-16). | Product owner | To be specified by the product owner. |
+| OI-10 | Update checker: whether to have one and how (FR-16). | Product owner | **Deferred in V03 by the owner:** nothing in V01. FR-16 stays reserved and FileWalker stays fully offline. Revisit after self-use is stable and the company PC validation (OI-02, OI-03) is done. |
 | OI-11 | Project license. | Product owner | **Resolved in V03:** MIT. The repository's `LICENSE` file is the MIT License, Copyright (c) 2026 Zachary Lin. Appendix K and S5 are updated. |
-| OI-12 | Alternative folder check views. | Product owner | To be specified by the product owner. |
+| OI-12 | Alternative folder check views. | Product owner | **Resolved in V03:** Tree, Matrix and Summary, specified in FR-09.8 to FR-09.10 as a draft. The details (matrix definition, limits, filters, wireframes) are to be reviewed in the UI discussion. |
 | OI-13 | Launch options for non-technical users (`pythonw`, double-click, a `.bat` file). | Maintainer | Test on a company PC before FW-03. |
 | OI-14 | Conditions for declaring 1.0.0 (L.2). | Product owner | **Resolved in V03:** four conditions in L.2. |
 | OI-15 | Contents, name and checks of the release zip (L.4.1). | Product owner | **Resolved in V03:** run-time files only (no `tests/`, `dev-ref/`, `CLAUDE.md`); check the listing, start it from a clean folder, record the SHA-256. The file name and top-level folder were not asked and stay a proposal until the owner objects. |
 | OI-16 | graphify, the first development tool of Appendix F.2. | Product owner | **Resolved in V03:** usable under §2.4 item 1, limited as in condition (d). Open action: when installing, the owner re-checks the version and the `LICENSE` file and updates F.2. |
+| OI-17 | Matrix view: `ttk.Treeview` selects rows, not cells, so a single cell cannot be reached by keyboard alone (NFR-09). | Maintainer | Decide during the UI discussion: for example Enter opens the row folder and a combo box lists the cell folders of the selected row. |
 | FW-01 | Live theme and language switching without restart. | Core | Post-V01. |
 | FW-02 | Hard-link awareness (two paths to the same NTFS file are not real duplicates). | Core | Post-V01. |
 | FW-03 | Packaging for colleagues beyond the plain release zip (L.4.1): still no exe; for example a launcher script inside the zip (OI-13). | Product owner | After self-use is stable. |
 | FW-04 | More language packs. | i18n | On demand (FR-11.5). |
 | FW-05 | Persist scan sessions and marks across restarts. | Core | Post-V01. |
+| FW-06 | CSV export of the Matrix and Summary views. | Core | On demand. |
 
 ### J. Document Maintenance & Change Control
 
@@ -1956,6 +2014,9 @@ The repository's `.gitignore` MUST contain at least the following. Everything el
 # Output of development tools (Appendix F.2)
 /graphify-out/
 
+# Reports of the Windows verification kit (private)
+/dev-ref/verification/probe-output/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -1968,7 +2029,7 @@ desktop.ini
 .idea/
 ```
 
-**State of the repository (checked 2026-11-24).** The existing `.gitignore` is GitHub's standard Python template plus `.DS_Store` and `.dev_log/`. It already covers `__pycache__/`, `*.py[codz]` and `.DS_Store`. To meet the minimum above, these entries are added after the template: `/config/`, `/output/`, `/logs/`, `/cache/`, `Thumbs.db`, `desktop.ini`, `.vscode/`, `.idea/`, and `dev_log/`; and `/graphify-out/` once graphify is first used (the tool may add its own line; either is fine). `dev_log/` is needed because the maintainer's folder is `dev_log/`, which the template line `.dev_log/` (leading dot) does not match. Template lines stay as they are; the extra ones are harmless, for example `*.log`, `build/`, `dist/`, `lib/`, `*.spec` and `*.manifest`. The rule is that no ignore line may match a tracked path of this project, and TC-15-06 checks that.
+**State of the repository (checked 2026-11-24).** The existing `.gitignore` is GitHub's standard Python template plus `.DS_Store` and `.dev_log/`. It already covers `__pycache__/`, `*.py[codz]` and `.DS_Store`. To meet the minimum above, these entries are added after the template: `/config/`, `/output/`, `/logs/`, `/cache/`, `Thumbs.db`, `desktop.ini`, `.vscode/`, `.idea/`, and `dev_log/`; `/dev-ref/verification/probe-output/`; and `/graphify-out/` once graphify is first used (the tool may add its own line; either is fine). `dev_log/` is needed because the maintainer's folder is `dev_log/`, which the template line `.dev_log/` (leading dot) does not match. Template lines stay as they are; the extra ones are harmless, for example `*.log`, `build/`, `dist/`, `lib/`, `*.spec` and `*.manifest`. The rule is that no ignore line may match a tracked path of this project, and TC-15-06 checks that.
 
 `dev_log/` (underscore) is the maintainer's local folder and is not tracked. `dev-ref/` (hyphen) holds the CAD, CRs and release records and is tracked. The two names are easy to confuse; keep them apart.
 
