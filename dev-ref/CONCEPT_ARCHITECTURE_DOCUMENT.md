@@ -11,8 +11,8 @@
 | :-----: | :--------------- | :----: | :----------: |
 | V00 | Prototype record. Documents the deployment-risk prototypes that came before this specification and the conclusions drawn from them (§6.3). **C# + WPF:** `dotnet build` succeeded on Windows 11 ARM64, but running the locally built, unsigned exe was refused with "An Application Control policy has blocked this file." The policy type (Smart App Control, WDAC or AppLocker) was not identified, and it is not known whether that machine was a company PC. Conclusion: FileWalker ships **no executable of its own**. **Python + Tkinter:** a single stdlib-only script (`filewalker.py`) run by an installed `python.exe` opened a real Tk window on a Windows 11 ARM64 test PC (Python 3.14.7, Tk 9.0), walked 142,038 files with progress and working Cancel, created no `__pycache__`, skipped 19 legacy junctions, logged 4 `PermissionError` folders and continued, listed paths up to 281 characters, and walked the OneDrive folder after the directory-link check was changed from the generic ReparsePoint attribute to `is_symlink()` / `is_junction()`. Conclusion: Python + Tkinter is the platform. Not verified: anything on a company PC (Python 3.13.14, standard user), the Elevated column, the non-writable-folder path, the three acquisition methods, and OneDrive download behavior. | Zachary Lin | 2026-11-20 |
 | V01 | First concept specification of the product. Defines the startup sequence and exit codes (FR-01, Appendix E); the application root with `config/`, `output/`, `logs/` and `cache/` (FR-02), replacing the prototype's flat single-folder layout; multi-root scan sources (FR-03); the traversal engine with cloud-only detection (FR-04); SHA-256 hashing of every file with a persistent hash cache (FR-05); the two-phase scan session (FR-06); duplicate detection and review after the scan (FR-07); file operations with preview, two-step confirmation, revalidation and a journal (FR-08); the folder check view (FR-09); on-demand CSV export (FR-10); English / Traditional Chinese UI following the system language (FR-11); light / dark theme following the system theme (FR-12); settings (FR-13); logging (FR-14); the About page with version and changelog (FR-15); and a reserved, deferred update checker (FR-16). The UI screen catalogue and navigation logic are in Appendix D. Baseline UI toolkit: standard `tkinter` / `tkinter.ttk`. | Zachary Lin | 2026-11-23 |
-| V02 | **Plan of Record baseline and change control.** This version is the Plan of Record (POR). Adds Appendix J.2–J.8: the POR definition, four change classes (Editorial, Defect, Finding, Change) and which of them need a Change Request (CR), the CR lifecycle and states, CR files, numbering and the CR index under `dev-ref/cr/`, traceability from CRs to commits, `CHANGELOG.md`, CAD rows and tests, extra rules for safety-relevant CRs, the CR template, and a worked example. Related updates: POR and CR terms in §1.3, CR files in §2.5 and §5.4, CR numbers in `CHANGELOG.md` entries (FR-15.4), and §6.6. No functional requirement changed. | Zachary Lin | 2026-11-24 |
-| V03 | **Release and versioning.** Adds Appendix L: the version number format with no pre-release or build suffixes and `filewalker/__init__.py` as the only source of the version (L.1); bump rules for the 0.x phase and after 1.0.0, and the conditions for declaring 1.0.0 (L.2); `schema_version` rules for every persisted format, including migration of older files and handling of newer ones (L.3); the release procedure with who does each step, where Git and GitHub operations are performed by the product owner and not by AI assistants (L.4); the hotfix path (L.5); the release verification record (L.6); and the `.gitignore` rules (L.7). Related updates: release terms in §1.3; `dev-ref/releases/` in §2.5 and §5.4; version and changelog rules in FR-15.1 and FR-15.4; a `schema_version` field on the journal's `plan_started` record (FR-08.8, A.3); TC-15-02 to TC-15-04; §6.5; a "Released in" field for CRs (J.4, J.5, J.7); open issue OI-14. Changes to the change-control or release process are class F (J.3) and need no CR. No functional requirement other than the FR-08.8 and FR-15 details above changed. Merged into V03 before review, after the repository was inspected: GitHub releases attach a zip (L.4.1, TC-15-05, open issue OI-15); the existing `LICENSE` is MIT, which closes OI-11 (Appendix K, S5, L.2); the existing `.gitignore` and the `dev_log/` folder are recorded in L.7 (TC-15-06); the `README.md` placeholder is noted in §2.5. | Zachary Lin | 2026-11-24 |
+| V02 | **Change control.** Introduces the Plan of Record (POR) and Change Request (CR) concepts; V03 corrects this row: the baseline is not set by this version (J.2). Adds Appendix J.2–J.8: the POR definition, four change classes (Editorial, Defect, Finding, Change) and which of them need a Change Request (CR), the CR lifecycle and states, CR files, numbering and the CR index under `dev-ref/cr/`, traceability from CRs to commits, `CHANGELOG.md`, CAD rows and tests, extra rules for safety-relevant CRs, the CR template, and a worked example. Related updates: POR and CR terms in §1.3, CR files in §2.5 and §5.4, CR numbers in `CHANGELOG.md` entries (FR-15.4), and §6.6. No functional requirement changed. | Zachary Lin | 2026-11-24 |
+| V03 | **Release and versioning.** Adds Appendix L: the version number format with no pre-release or build suffixes and `filewalker/__init__.py` as the only source of the version (L.1); bump rules for the 0.x phase and after 1.0.0, and the conditions for declaring 1.0.0 (L.2); `schema_version` rules for every persisted format, including migration of older files and handling of newer ones (L.3); the release procedure with who does each step, where Git and GitHub operations are performed by the product owner and not by AI assistants (L.4); the hotfix path (L.5); the release verification record (L.6); and the `.gitignore` rules (L.7). Related updates: release terms in §1.3; `dev-ref/releases/` in §2.5 and §5.4; version and changelog rules in FR-15.1 and FR-15.4; a `schema_version` field on the journal's `plan_started` record (FR-08.8, A.3); TC-15-02 to TC-15-04; §6.5; a "Released in" field for CRs (J.4, J.5, J.7); open issue OI-14. After the baseline, changes to the change-control or release process are class F (J.3) and need no CR. No functional requirement other than the FR-08.8 and FR-15 details above changed. Merged into V03 before review, after the repository was inspected: GitHub releases attach a zip (L.4.1, TC-15-05, open issue OI-15); the existing `LICENSE` is MIT, which closes OI-11 (Appendix K, S5, L.2); the existing `.gitignore` and the `dev_log/` folder are recorded in L.7 (TC-15-06); the `README.md` placeholder is noted in §2.5. Also in V03, and correcting V02: the POR baseline is not declared yet. The CAD is a working draft, edited directly with a §0 row per revision and no CR; the product owner declares the baseline when development with an AI tool starts, and only then do the change classes and CRs of J.3–J.7 apply (J.2, §1.3). Added to the draft: §2.7, the specification an AI tool follows when it creates `CLAUDE.md` from this CAD, and TC-15-07; §2.4 constraint 1 now separates the product from outside development tools such as graphify, with the register F.2, `graphify-out/` in L.7 and TC-15-06, and open issue OI-16 for the owner's license and version check. | Zachary Lin | 2026-11-24 |
 
 **Document status:** Concept / Draft for implementation.
 **Normative language:** **MUST** / **MUST NOT** mean mandatory requirements, **SHOULD** means recommended, and **MAY** means optional. Items marked **[ASSUMPTION]** have to be checked on a real Windows machine before implementation is final (see Appendix I). Items marked **(hard)** are constraints that no feature may break.
@@ -88,8 +88,8 @@ The document is the single source of truth for implementation, review, and verif
 | **Folder check** | The list of every folder under the scan roots with its file counts and status (FR-09). |
 | **Language pack** | A JSON file with every UI string for one language (FR-11). |
 | **CAD** | Concept Architecture Document (this document). |
-| **POR** | Plan of Record: the latest CAD version plus the CR register; the approved baseline (Appendix J.2). Set at V02. |
-| **CR** | Change Request: a numbered, recorded proposal to change the POR, required for class C changes (Appendix J.3–J.7). |
+| **POR** | Plan of Record: the latest CAD version plus the CR register, from the moment the product owner declares the baseline (Appendix J.2). Not declared yet; until then the CAD is a working draft. |
+| **CR** | Change Request: a numbered, recorded proposal to change the POR, required for class C changes once the baseline is declared (Appendix J.3–J.7). |
 | **Release** | A numbered application version (`MAJOR.MINOR.PATCH`) that has passed the release procedure of Appendix L.4, with its section in `CHANGELOG.md` and its verification record. |
 | **Hotfix** | A PATCH release made only to fix an S1 or S2 defect in the latest release (Appendix L.5). |
 | **UI** | User interface. |
@@ -173,7 +173,7 @@ flowchart LR
 
 ### 2.4 Design & Implementation Constraints
 
-1. **Standard library only (hard).** The runtime uses only the CPython standard library, including `tkinter`, `tkinter.ttk`, `sqlite3`, `hashlib`, `ctypes` and `winreg`. No third-party package is imported, vendored or installed. The baseline UI toolkit is `tkinter` / `tkinter.ttk`. Development tools follow the same rule: tests use `unittest`.
+1. **Standard library only (hard).** The runtime uses only the CPython standard library, including `tkinter`, `tkinter.ttk`, `sqlite3`, `hashlib`, `ctypes` and `winreg`. No third-party package is imported, vendored or installed. The baseline UI toolkit is `tkinter` / `tkinter.ttk`. Code that runs in the product, in its tests or in a release follows the same rule: tests use `unittest`. Tools that only read the checkout from outside, such as AI-assistant helpers, MAY be third-party under all of these conditions: (a) installed at user level outside the repository, never vendored or added to it; (b) never imported by FileWalker or its tests, and not needed to run, test or release it; (c) their output folders are ignored by Git (L.7) and absent from the release zip (L.4.1); (d) they do not read `config/`, `output/`, `logs/`, `cache/` or `dev_log/`, or any non-public data (NFR-08), and where a tool sends content to a service, the product owner has decided that for that tool; (e) each is listed in Appendix F.2. Anything such a tool writes into the repository (for example a section of `CLAUDE.md` or a file under `.claude/`) is marked as tool-written and never replaces the contents required by §2.7. NFR-01 is not affected: it concerns FileWalker at run time.
 2. **No executable of our own (hard).** FileWalker is never packaged into an exe (PyInstaller, Nuitka, cx_Freeze, py2exe or similar) and ships no DLL. V00 showed that a locally built, unsigned exe is refused by Application Control.
 3. **Standard user, no elevation (hard).** No UAC prompt, no `runas`, no `ShellExecute` with admin verbs, no manifest, no scheduled task, no service.
 4. **Self-contained storage (hard).** FileWalker writes only inside `./config/`, `./output/`, `./logs/` and `./cache/` under the application root, plus the move destinations the user chooses for Move operations (FR-08.7). It MUST NOT write to `%APPDATA%`, `%LOCALAPPDATA%`, `%TEMP%`, the registry, or `Program Files`. Temporary files go to `./cache/tmp/` (`tempfile.tempdir` is set to it at startup).
@@ -196,7 +196,7 @@ flowchart LR
 | This CAD | `./dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md` | Maintainers and AI assistants. |
 | Change Requests | `./dev-ref/cr/CR-INDEX.md`, `CR-TEMPLATE.md`, `CR-<nnnn>-<slug>.md` | Product owner and maintainers (Appendix J). |
 | Release records | `./dev-ref/releases/<x.y.z>.md` | Product owner and maintainers: what was verified, where, and the known issues of each release (Appendix L.6). |
-| `CLAUDE.md` | `./CLAUDE.md` | AI coding assistants. Points to this CAD, repeats the hard constraints of §2.4, and states that assistants may draft CRs but never approve or implement an unapproved one (J.2). |
+| `CLAUDE.md` | `./CLAUDE.md` | AI coding assistants. Points to this CAD, repeats the hard constraints of §2.4, and states that assistants may draft CRs but never approve or implement an unapproved one (J.2). Its required contents are specified in §2.7. |
 | In-app text | Labels, tooltips and dialog messages from the language packs | All users. Destructive dialogs explain what will happen in plain words (FR-08.3). |
 
 ### 2.6 Assumptions & Dependencies
@@ -232,6 +232,40 @@ flowchart LR
 | `locale`, `datetime`, `platform`, `sys`, `tempfile`, `dataclasses`, `enum`, `typing` | Support. |
 
 **External dependencies:** the installed CPython and its bundled Tcl/Tk; Windows 11; optionally the OneDrive client, which the user runs and which FileWalker never calls.
+
+### 2.7 AI Assistant Guide (`CLAUDE.md`)
+
+When the product owner declares the baseline (J.2) and starts development with an AI tool, he has the tool read this CAD and create `CLAUDE.md` from it. This section is the specification of that file. `CLAUDE.md` is a short, derived guide for AI coding assistants. It is not a second copy of the requirements.
+
+**Rules for the file**
+
+1. **The CAD wins.** If `CLAUDE.md` and this CAD differ, this CAD (with the approved CRs, once the baseline is declared, J.2) is right, and `CLAUDE.md` is a defect to fix.
+2. **Derived and dated.** The first line after the title is `Derived from CAD V<nn>.`, with the number of the latest row in §0. A change to §2.4, §2.7, Appendix J or Appendix L, or to the commands below, is made together with the matching `CLAUDE.md` edit in the same commit (after the baseline: class F, prefix `CAD:`).
+3. **Pointers, not copies.** Except for the hard constraints and the command list, it points to CAD sections instead of repeating them. Target length: about 100 lines.
+4. **English.** Except item 14 below, which records the owner's language for conversation.
+5. **No status.** It does not describe what is implemented. That is in `CHANGELOG.md`, `dev-ref/cr/CR-INDEX.md` and Appendix I.
+6. **Tool-written sections.** A tool may add a clearly marked section to `CLAUDE.md` (for example the one graphify writes). Such a section MUST NOT replace, shorten or contradict the contents required here.
+
+**Required contents**
+
+| # | Content | Source in this CAD |
+| :--: | :--- | :--- |
+| 1 | What FileWalker is, in three lines: Windows, Python 3.12+ standard library only, Tkinter, no exe. | §1.1, §2.4 |
+| 2 | **Read first.** Before any change, read: the newest row of §0, §2.4, Appendix J.2 and J.3, the FR/NFR sections for the task, and Appendix I. | §0, §2.4, J, I |
+| 3 | A **task-to-section map**, for example: scanning FR-04; hashing and cache FR-05; duplicates FR-07; file operations FR-08; folder check FR-09; settings FR-13; language packs FR-11; theme FR-12; UI Appendix D; exit codes Appendix E; Windows API calls Appendix G; storage FR-02 and §5.4. Built from the table of contents, so it tracks the CAD. | §3, §5, Appendices |
+| 4 | The **hard constraints** of §2.4 (every item marked "(hard)"), one line each, under the same bold titles, with the sentence "If this list and §2.4 differ, §2.4 wins." | §2.4 |
+| 5 | **Commands.** Run: `python main.py`. Tests and static checks: `python -m unittest discover -s tests`. No `pip install` of anything for the product or its tests. | IR-02.1, NFR-07 |
+| 6 | **Platforms.** The owner develops on macOS and runs on Windows 11 (x64, ARM64). `core/` and `app/` tests run on both; the real window, Windows API calls and OneDrive behavior can only be verified on Windows, so a macOS run proves nothing about them. | §6.1 |
+| 7 | **Layering and module roles.** The directory tree and the rule that only `app/platform.py` uses `ctypes`, `winreg` and `msvcrt`; only the Tk main thread touches widgets. | §5.4, §2.1, NFR-07 |
+| 8 | **Language rules.** Code, identifiers and comments in English; no user-visible string outside the language packs; `en.json` and `zh-TW.json` change together. | §2.4 item 10, FR-11 |
+| 9 | **Change control.** From the baseline declaration on: implement only the POR plus Approved CRs; classify every change E, D, F or C; draft CRs but never approve one or implement an unapproved one; extra care and the J.6 rules for safety-relevant changes; identifiers are never reused. | J.2, J.3, J.6, J.1 |
+| 10 | **Git and release.** Assistants never run `git commit`, `tag`, `push` or create a release, and do not change `__version__` outside release preparation (L.4 step 3). They prepare files, commit text (J.5 prefixes) and `.gitignore` edits. No "Unreleased" changelog section. | L.4, L.1, J.5 |
+| 11 | **Honesty about verification.** Do not state that something works, builds or is verified unless it was run. Mark guesses as guesses. Assumptions A-xx and open issues OI-xx are not facts. | §6, Appendix I, PV table |
+| 12 | **Run-time data is private.** `config/`, `output/`, `logs/`, `cache/` and `dev_log/` in a checkout may hold real file paths from company storage. Do not read them, quote them in code, tests, commits or issues, or pass them to any tool. Test fixtures are synthetic and live under `./cache/tmp/tests/`. | NFR-08, §6.1 |
+| 13 | **Development tools.** Third-party packages are not installed for the product or its tests. Tools outside the product, such as graphify, may be used only under the conditions of §2.4 item 1 and when listed in Appendix F.2. A generated graph or summary is never a source of requirements; the CAD is. | §2.4 item 1, Appendix F.2 |
+| 14 | **Owner's conversation language.** The owner writes Traditional Chinese (Taiwan wording); assistants answer in it. When pointing to Windows settings or menus, give the English names, because the owner's Windows UI is English. | Owner preference |
+
+**Check (TC-15-07).** An automated test reads `CLAUDE.md` and this CAD. It fails if the `Derived from CAD V<nn>` number is not the latest §0 row, or if any §2.4 item marked "(hard)" has its bold title missing from `CLAUDE.md`. The test skips, with a message, when `CLAUDE.md` does not exist yet.
 
 ---
 
@@ -991,7 +1025,8 @@ Test fixtures are created under `./cache/tmp/tests/`, never in `%TEMP%`, so the 
 | TC-15-03 | FR-15.4, L.4 | Parse `CHANGELOG.md`. | Every heading is `## x.y.z — yyyy-MM-dd`; versions strictly descend with no duplicates; the first line under each heading is `Spec: CAD V<nn>`; the top section equals `__version__`. |
 | TC-15-04 | L.3 | For each persisted format, load a fixture of every older `schema_version` and one newer than supported. | Older fixtures load or migrate as specified in L.3; newer ones follow FR-13.5, FR-05.7 and FR-11.2 (vacuous until a second version exists). |
 | TC-15-05 | L.4.1 | Release check: list the zip, unzip it into a new empty folder, start FileWalker from there. | The listing matches L.4.1 items 2 to 4; FileWalker starts; S5 version equals the zip name. Recorded in the release record. |
-| TC-15-06 | L.7 | Release check by the owner: run `git check-ignore -v` on `config/x`, `output/x`, `logs/x`, `cache/x`, then on `dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md`, `dev-ref/cr/CR-INDEX.md`, `CHANGELOG.md`, `README.md`, `CLAUDE.md`, `LICENSE`, `main.py`, `filewalker/__init__.py`, `tests/test_x.py`. | The first four are ignored; none of the others is ignored. |
+| TC-15-06 | L.7 | Release check by the owner: run `git check-ignore -v` on `config/x`, `output/x`, `logs/x`, `cache/x`, `graphify-out/x`, then on `dev-ref/CONCEPT_ARCHITECTURE_DOCUMENT.md`, `dev-ref/cr/CR-INDEX.md`, `CHANGELOG.md`, `README.md`, `CLAUDE.md`, `LICENSE`, `main.py`, `filewalker/__init__.py`, `tests/test_x.py`. | The first five are ignored; none of the others is ignored. |
+| TC-15-07 | §2.7 | Automated: parse `CLAUDE.md` and the CAD. | The `Derived from CAD V<nn>` number equals the latest §0 row; every (hard) item title of §2.4 appears in `CLAUDE.md`; skipped with a message while `CLAUDE.md` is absent. |
 | TC-NFR01-01 | NFR-01 | Static import scan of `filewalker/`. | No forbidden module. |
 | TC-NFR01-02 | NFR-01 | Scan and export under `sys.addaudithook`. | No `socket.*` audit events. |
 | TC-NFR02-01 | NFR-02 | HIL: company PC, standard user. | No UAC prompt; Elevated = No. |
@@ -1512,6 +1547,12 @@ Codes are defined once in `filewalker/app/exit_codes.py` as an `IntEnum`. New co
 
 FileWalker has no third-party dependencies (§2.4 constraint 1). It ships none of the components above; it uses the ones installed on the PC.
 
+**F.2 Development tools (not dependencies).** Tools outside the product that follow the conditions of §2.4 constraint 1. They are not imported, not shipped and not needed to run, test or release FileWalker.
+
+| Tool | Version | License | Purpose | Output folder | Sends content to a service |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| graphify (PyPI package `graphifyy`, command `graphify`) | To be recorded (OI-16) | To be checked by the owner (OI-16) | Knowledge graph of the repository for AI assistants | `graphify-out/` | To be decided by the owner (OI-16). The tool's published README says extraction uses an AI service; not verified here. |
+
 ### G. Platform API Catalogue
 
 Every call below lives in `filewalker/app/platform.py` (§2.4 constraint 6). Each has a non-Windows fallback for development.
@@ -1565,6 +1606,7 @@ Not allowed: registry writes, any API that changes system settings (including th
 | OI-13 | Launch options for non-technical users (`pythonw`, double-click, a `.bat` file). | Maintainer | Test on a company PC before FW-03. |
 | OI-14 | Conditions for declaring 1.0.0 (L.2) are proposed, not yet confirmed. | Product owner | Confirm or change them before the first release. |
 | OI-15 | The contents, name and checks of the release zip (L.4.1) are proposed, not yet confirmed. The product owner decided only that a GitHub release attaches a zip. | Product owner | Confirm or change L.4.1 before the first release. |
+| OI-16 | graphify, the first development tool of Appendix F.2: version and license are not recorded, and its network use (it extracts with an AI service, per its published README) is not yet decided. | Product owner | Before the first run: check the license and the source, fill in F.2, decide condition (d) of §2.4 item 1. |
 | FW-01 | Live theme and language switching without restart. | Core | Post-V01. |
 | FW-02 | Hard-link awareness (two paths to the same NTFS file are not real duplicates). | Core | Post-V01. |
 | FW-03 | Packaging for colleagues beyond the plain release zip (L.4.1): still no exe; for example a launcher script inside the zip (OI-13). | Product owner | After self-use is stable. |
@@ -1582,14 +1624,15 @@ Not allowed: registry writes, any API that changes system settings (including th
 
 #### J.2 Plan of Record (POR)
 
-- The **Plan of Record** is the latest CAD version listed in §0 together with the CR register (`dev-ref/cr/CR-INDEX.md`). The POR is the baseline that implementation, review and verification follow.
-- The POR baseline was set at **V02**. From V02 on, the CAD text changes only through the paths in J.3.
+- **Draft phase (current).** The POR baseline is **not declared yet**. The CAD is a working draft: it is edited directly, each revision adds a §0 row, and no CR is needed. The classes and CRs below do not apply to the draft phase. Decisions taken in the draft phase are simply written into the CAD.
+- **Declaring the baseline.** The product owner declares the baseline when he decides to start development with an AI tool, that is, when the CAD is considered settled. The declaration is a §0 row "Baseline" naming the CAD version and the date, and the header of `dev-ref/cr/CR-INDEX.md` is changed from "not declared" to "POR baseline: CAD V<nn>". Until that row exists, nobody (including an AI tool) treats the CAD as final. `CLAUDE.md` (§2.7) is created from the CAD at that point.
+- **After the declaration.** The **Plan of Record** is the latest CAD version listed in §0 together with the CR register. It is the baseline that implementation, review and verification follow. From then on the CAD text changes only through the paths in J.3.
 - What FileWalker must do at any moment is: the POR text, plus every CR in state **Approved** or **In progress** (approved but not yet merged into the CAD). If an approved CR contradicts the CAD, the CR wins until it is merged.
 - Nobody implements a behavior that is neither in the POR nor in an approved CR. That includes AI coding assistants: they MAY draft CRs, but MUST NOT approve them or implement a CR that is not approved.
 
 #### J.3 Change Classes
 
-Every change to the CAD, or to FileWalker's behavior, belongs to exactly one class. When in doubt, use the higher class.
+From the baseline declaration on (J.2), every change to the CAD, or to FileWalker's behavior, belongs to exactly one class. When in doubt, use the higher class.
 
 | Class | What it covers | Examples | CR needed | CAD update |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1739,13 +1782,15 @@ Other CRs, OI items or assumptions this CR depends on or affects.
 
 #### J.8 Worked Example (illustrative)
 
+The CR number and CAD version in this example are illustrative.
+
 The user asks for an option to send deleted files to the Recycle Bin.
 
 1. The maintainer creates `CR-0001-recycle-bin-option.md` from the template: class C, safety-relevant (it touches FR-08 and §1.2 "Out of scope"), state Draft. The index gets a row.
 2. Sections 3–8 quote FR-08.2, FR-08.6 and §1.2; propose a new setting and FR-08.12; list the impact (S4, D2, D3 wording, both language packs, Appendix B, Appendix G for `SHFileOperationW`, journal `action` value `recycle`); state the risk (a OneDrive file sent to the local Recycle Bin is still deleted in the cloud); add two test cases under FR-08 with the next free IDs (they would be TC-08-09 and TC-08-10, which do not exist in this version of the CAD). State → Proposed.
 3. The product owner approves it on a given date. State → Approved, then In progress when work starts.
 4. Code, tests and both language packs are done; TC-07-*, TC-08-* and HIL step 8 pass; results are written into section 9. State → Implemented.
-5. The CAD is edited: FR-08.12 is added with "*(CR-0001, V03)*", §1.2 drops Recycle Bin from Out of scope, Appendices A, B, D and G are updated, and §0 gets a V03 row "Merges CR-0001." State → Merged.
+5. The CAD is edited: FR-08.12 is added with "*(CR-0001, V04)*", §1.2 drops Recycle Bin from Out of scope, Appendices A, B, D and G are updated, and §0 gets a V04 row "Merges CR-0001." State → Merged.
 6. The next release's `CHANGELOG.md` section starts with the safety note and the bullet "Delete can send files to the Recycle Bin (CR-0001)."
 
 ### K. License
@@ -1904,6 +1949,9 @@ The repository's `.gitignore` MUST contain at least the following. Everything el
 /logs/
 /cache/
 
+# Output of development tools (Appendix F.2)
+/graphify-out/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -1916,7 +1964,7 @@ desktop.ini
 .idea/
 ```
 
-**State of the repository (checked 2026-11-24).** The existing `.gitignore` is GitHub's standard Python template plus `.DS_Store` and `.dev_log/`. It already covers `__pycache__/`, `*.py[codz]` and `.DS_Store`. To meet the minimum above, these entries are added after the template: `/config/`, `/output/`, `/logs/`, `/cache/`, `Thumbs.db`, `desktop.ini`, `.vscode/`, `.idea/`, and `dev_log/`. The last one is needed because the maintainer's folder is `dev_log/`, which the template line `.dev_log/` (leading dot) does not match. Template lines stay as they are; the extra ones are harmless, for example `*.log`, `build/`, `dist/`, `lib/`, `*.spec` and `*.manifest`. The rule is that no ignore line may match a tracked path of this project, and TC-15-06 checks that.
+**State of the repository (checked 2026-11-24).** The existing `.gitignore` is GitHub's standard Python template plus `.DS_Store` and `.dev_log/`. It already covers `__pycache__/`, `*.py[codz]` and `.DS_Store`. To meet the minimum above, these entries are added after the template: `/config/`, `/output/`, `/logs/`, `/cache/`, `Thumbs.db`, `desktop.ini`, `.vscode/`, `.idea/`, and `dev_log/`; and `/graphify-out/` once graphify is first used (the tool may add its own line; either is fine). `dev_log/` is needed because the maintainer's folder is `dev_log/`, which the template line `.dev_log/` (leading dot) does not match. Template lines stay as they are; the extra ones are harmless, for example `*.log`, `build/`, `dist/`, `lib/`, `*.spec` and `*.manifest`. The rule is that no ignore line may match a tracked path of this project, and TC-15-06 checks that.
 
 `dev_log/` (underscore) is the maintainer's local folder and is not tracked. `dev-ref/` (hyphen) holds the CAD, CRs and release records and is tracked. The two names are easy to confuse; keep them apart.
 
